@@ -11,6 +11,8 @@
 		"test": "vitest"
 	},
 	"dependencies": {
+		"@tinymce/tinymce-react": "^6.3.1",
+		"dompurify": "^3.5.0",
 		"jwt-decode": "^4.0.0",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",

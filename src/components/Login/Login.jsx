@@ -42,7 +42,7 @@ export default function Login() {
 			</form>
 			<div className="createAccountDiv">
 				<p>Dont have an account?</p>
-				<Link to="./create-account">Create one here!</Link>
+				<Link to="../create-account">Create one here!</Link>
 			</div>
 			<Link to="/">Go back</Link>
 		</>

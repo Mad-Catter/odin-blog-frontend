@@ -12,8 +12,8 @@ export default function Header() {
 	return (
 		<header>
 			<nav>
-				<Link to="./">Home</Link>
-				{!loggedIn && <Link to="./login">Login</Link>}
+				<Link to="../">Home</Link>
+				{!loggedIn && <Link to="../login">Login</Link>}
 				{loggedIn && (
 					<a>
 						<button type="button" onClick={logout}>
