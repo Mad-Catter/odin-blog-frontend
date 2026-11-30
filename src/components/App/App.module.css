@@ -1,0 +1,15 @@
+.postsContainer {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.postDiv {
+	background-color: hsl(0, 1%, 86%);
+	border: 1px solid black;
+	margin: 15px;
+	padding: 15px;
+}
+.postDiv a {
+	font-size: 3rem;
+}

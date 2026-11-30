@@ -57,6 +57,7 @@ export default function Comment({ comment, post }) {
 		<div className="comment">
 			{!editingComment && (
 				<>
+					<header>{comment.author.username}</header>
 					<div
 						className={style.commentContents}
 						dangerouslySetInnerHTML={{ __html: DOMpurify.sanitize(comment.content) }}
