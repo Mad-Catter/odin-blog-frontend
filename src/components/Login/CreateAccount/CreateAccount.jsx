@@ -40,7 +40,7 @@ export default function CreateAccount() {
 			<Header />
 
 			<div className={style.loginContent}>
-				<form action={submit} className={style.loginForm}>
+				<form action={submit} className={style.error}>
 					<legend>Create your account:</legend>
 					{error.message && (
 						<div className={style.errorDiv}>
