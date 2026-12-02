@@ -69,13 +69,14 @@ function App() {
 	return (
 		<>
 			<Header />
-			<h1>I'm app</h1>
 			<div className={style.postsContainer}>
 				{posts.map((post) => {
+					const publishedDate = new Date(post.publishedDate);
 					return (
-						<div className={style.postDiv} key={post.id}>
-							<Link to={'post/' + post.id}>{post.title}</Link>
-						</div>
+						<Link to={'post/' + post.id} className={style.postLink} key={post.id}>
+							<h2>{post.title}</h2>
+							<p>{publishedDate.toLocaleString()}</p>
+						</Link>
 					);
 				})}
 			</div>

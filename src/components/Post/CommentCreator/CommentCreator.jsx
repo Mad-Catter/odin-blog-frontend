@@ -1,10 +1,17 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Editor } from '@tinymce/tinymce-react';
 import isLoggedIn from '../../../helpers/isLoggedIn';
 import style from '../Post.module.css';
 export default function CommentCreator({ post }) {
 	const editorRef = useRef(null);
+	const [hasContent, setHasContent] = useState(false);
 	const loggedIn = isLoggedIn();
+
+	function checkContent(editor) {
+		// getContent({ format: 'text' }) strips HTML, so "<p>&nbsp;</p>" or "<p></p>" count as empty
+		const text = editor.getContent({ format: 'text' }).trim();
+		setHasContent(text.length > 0);
+	}
 	async function postComment(formData) {
 		const token = localStorage.getItem('authToken');
 		const url = import.meta.env.VITE_API + '/posts/' + post.id + '/comments';
@@ -23,7 +30,6 @@ export default function CommentCreator({ post }) {
 				err.details = body;
 				throw err;
 			}
-			// const json = await response.json();
 			// This should be changed to a more elegant solution
 			window.location.reload();
 		} catch (error) {
@@ -33,15 +39,26 @@ export default function CommentCreator({ post }) {
 	}
 	return (
 		// The submit button should only be available if there is content in the editor.
-		<form action={postComment} className={!loggedIn ? style.disabledEditor : style.enabled}>
+		<form action={postComment} className={`${style.editorForm} ${!loggedIn ? style.disabledEditor : style.enabled}`}>
 			<Editor
 				apiKey={import.meta.env.VITE_TINY_KEY}
-				onInit={(_evt, editor) => (editorRef.current = editor)}
+				onInit={(_evt, editor) => {
+					editorRef.current = editor;
+					checkContent(editor);
+				}}
+				onEditorChange={(_value, editor) => checkContent(editor)}
 				initialValue={!loggedIn ? 'You must be logged in to comment!' : ''}
 				disabled={!loggedIn}
 				textareaName="content"
+				init={{
+					menubar: 'format edit',
+					height: '250px',
+					content_style: 'body {font-size: 1.25rem;}',
+				}}
 			></Editor>
-			<button type="submit">Post Comment</button>
+			<button type="submit" disabled={!loggedIn || !hasContent}>
+				Post
+			</button>
 		</form>
 	);
 }

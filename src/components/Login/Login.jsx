@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router';
 import { useState } from 'react';
+import Header from '../Header/Header';
 import style from './Login.module.css';
 export default function Login() {
 	const navigate = useNavigate();
@@ -21,7 +22,6 @@ export default function Login() {
 			}
 			const json = await response.json();
 			localStorage.setItem('authToken', json.token);
-			// This may not be needed
 			localStorage.setItem('user', JSON.stringify(json.user));
 			navigate('/');
 		} catch (error) {
@@ -31,20 +31,22 @@ export default function Login() {
 	}
 	return (
 		<>
-			<form action={login}>
-				<legend>Login:</legend>
-				<label htmlFor="username">Username:</label>
-				<input type="text" name="username" id="username" required />
-				<label htmlFor="password">Password:</label>
-				<input type="password" name="password" id="password" required />
-				{errorMessage && <h2 className={style.error}>{errorMessage}</h2>}
-				<button type="submit">Login</button>
-			</form>
-			<div className="createAccountDiv">
-				<p>Dont have an account?</p>
-				<Link to="../create-account">Create one here!</Link>
+			<Header />
+			<div className={style.loginContent}>
+				<form action={login} className={style.loginForm}>
+					<legend>Login:</legend>
+					<label htmlFor="username">Username:</label>
+					<input type="text" name="username" id="username" required />
+					<label htmlFor="password">Password:</label>
+					<input type="password" name="password" id="password" required />
+					{errorMessage && <h2 className={style.error}>{errorMessage}</h2>}
+					<button type="submit">Login</button>
+				</form>
+				<div className={style.createAccountDiv}>
+					<p>Dont have an account?</p>
+					<Link to="../create-account">Create one here!</Link>
+				</div>
 			</div>
-			<Link to="/">Go back</Link>
 		</>
 	);
 }

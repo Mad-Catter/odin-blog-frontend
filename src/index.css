@@ -1,7 +1,43 @@
 :root {
+	--ash-gray: hsl(270, 6%, 21%);
+	--saturated-red: hsl(4, 85%, 31%);
+
+	--dull-orange: hsl(25, 37%, 52%);
+	--tomato-orange: hsl(15, 54%, 48%);
+	--dark-cream: hsl(0, 5%, 92%);
+	--darker-cream: hsl(0, 0%, 82%);
+
+	--sea-blue: hsl(205, 87%, 64%);
+	--dark-blue: hsl(203, 60%, 35%);
+	--border-green: hsl(128, 59%, 49%);
+	--dark-border-green: hsl(128, 80%, 38%);
+	--header-border-blue: hsl(170, 84%, 35%);
+	--header-background-blue: hsl(180, 31%, 93%);
+	--header-background-dark-blue: hsl(221, 28%, 83%);
 }
 * {
-	margin: 0;
-	padding: 0;
 	box-sizing: border-box;
+	padding: 0;
+	margin: 0;
+	font-family: 'Helvetica', sans-serif;
+}
+body {
+	background-color: var(--dark-cream);
+}
+#root {
+	height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+main {
+	flex: 1;
+	display: flex;
+	min-height: 0;
+}
+button {
+	cursor: pointer;
+}
+button:disabled {
+	cursor: not-allowed;
 }

@@ -5,7 +5,9 @@ import { Editor } from '@tinymce/tinymce-react';
 
 export default function Comment({ comment, post }) {
 	const [editingComment, toggleEditingComment] = useState(false);
+	const [hasContent, setHasContent] = useState(false);
 	const editorRef = useRef(null);
+	const uploadDate = new Date(comment.uploadDate);
 	let user = localStorage.getItem('user');
 	user = JSON.parse(user);
 	async function deleteComment() {
@@ -25,6 +27,11 @@ export default function Comment({ comment, post }) {
 		}
 		// This should maybe be changed to a more elegant solution
 		window.location.reload();
+	}
+	function checkContent(editor) {
+		// getContent({ format: 'text' }) strips HTML, so "<p>&nbsp;</p>" or "<p></p>" count as empty
+		const text = editor.getContent({ format: 'text' }).trim();
+		setHasContent(text.length > 0);
 	}
 
 	async function patchComment(formData) {
@@ -54,41 +61,61 @@ export default function Comment({ comment, post }) {
 	}
 
 	return (
-		<div className="comment">
+		<div className={style.comment}>
 			{!editingComment && (
 				<>
-					<header>{comment.author.username}</header>
-					<div
-						className={style.commentContents}
-						dangerouslySetInnerHTML={{ __html: DOMpurify.sanitize(comment.content) }}
-					></div>
-					<div className="buttons">
-						{((user && user.admin) || (user && user.id === comment.authorId)) && (
-							<button type="button" onClick={deleteComment}>
-								Delete
-							</button>
-						)}
-						{user && user.id === comment.authorId && (
-							<button type="button" onClick={() => toggleEditingComment(true)}>
-								Edit
-							</button>
-						)}
-					</div>{' '}
+					<header>
+						<p>{comment.author.username}</p>
+						<p>{uploadDate.toLocaleString()}</p>
+					</header>
+					<div className={style.commentBody}>
+						<div
+							className={style.commentContents}
+							dangerouslySetInnerHTML={{ __html: DOMpurify.sanitize(comment.content) }}
+						></div>
+						<div className={style.buttons}>
+							{user && user.id === comment.authorId && (
+								<button type="button" onClick={() => toggleEditingComment(true)}>
+									Edit
+								</button>
+							)}
+							{/* This is to add an invisible div so that delete always stays in its same place. */}
+							{user && user.id !== comment.authorId && user && user.admin && <div></div>}
+							{((user && user.admin) || (user && user.id === comment.authorId)) && (
+								<button type="button" onClick={deleteComment}>
+									Delete
+								</button>
+							)}
+						</div>
+					</div>
 				</>
 			)}
 			{editingComment && (
 				<>
-					<form action={patchComment}>
+					<form action={patchComment} className={style.editorForm}>
 						<Editor
 							apiKey={import.meta.env.VITE_TINY_KEY}
-							onInit={(_evt, editor) => (editorRef.current = editor)}
+							onInit={(_evt, editor) => {
+								editorRef.current = editor;
+								checkContent(editor);
+							}}
+							onEditorChange={(_value, editor) => checkContent(editor)}
 							initialValue={comment.content}
 							textareaName="content"
+							init={{
+								menubar: 'format edit',
+								height: '250px',
+								content_style: 'body {font-size: 1.25rem;}',
+							}}
 						></Editor>
-						<button type="submit">Update Comment</button>
-						<button type="button" onClick={() => toggleEditingComment(false)}>
-							Back
-						</button>
+						<div className={style.buttons}>
+							<button type="button" onClick={() => toggleEditingComment(false)}>
+								Back
+							</button>
+							<button type="submit" disabled={!hasContent}>
+								Update
+							</button>
+						</div>
 					</form>
 				</>
 			)}

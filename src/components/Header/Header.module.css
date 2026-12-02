@@ -1,0 +1,26 @@
+.headerContent {
+	display: flex;
+	align-items: center;
+	border-bottom: var(--header-border-blue) 5px solid;
+	margin-bottom: 15px;
+	background-color: var(--header-background-blue);
+}
+.headerContent img {
+	width: 100px;
+	padding: 5px;
+}
+
+.headerNav {
+	display: flex;
+	justify-content: space-around;
+	padding: 15px 0;
+	width: 100%;
+}
+
+.headerNav a,
+.headerNav button {
+	color: var(--sea-blue);
+	font-size: 3rem;
+	text-decoration: none;
+	border: none;
+}

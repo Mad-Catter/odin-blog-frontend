@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import style from './CreateAccount.module.css';
 import { useNavigate } from 'react-router';
+import Header from '../../Header/Header';
+import style from '../Login.module.css';
 export default function CreateAccount() {
 	const [error, setError] = useState({});
 	const navigate = useNavigate();
@@ -36,26 +37,30 @@ export default function CreateAccount() {
 	}
 	return (
 		<>
-			<h1>Create your account</h1>
-			<form action={submit}>
-				{error.message && (
-					<div className={style.errorDiv}>
-						<h2>{error.message}</h2>
-						<ul>
-							{error.details.errors.errors.map((error) => {
-								return <li key={error.msg}>{error.msg}</li>;
-							})}
-						</ul>
-					</div>
-				)}
-				<label htmlFor="username">Username:</label>
-				<input type="text" name="username" id="username" />
-				<label htmlFor="password">Password:</label>
-				<input type="password" name="password" id="password" />
-				<label htmlFor="confirmPassword">Confirm Password:</label>
-				<input type="password" name="confirmPassword" id="confirmPassword" />
-				<button type="submit">Submit</button>
-			</form>
+			<Header />
+
+			<div className={style.loginContent}>
+				<form action={submit} className={style.loginForm}>
+					<legend>Create your account:</legend>
+					{error.message && (
+						<div className={style.errorDiv}>
+							<h2>{error.message}</h2>
+							<ul>
+								{error.details.errors.errors.map((error) => {
+									return <li key={error.msg}>{error.msg}</li>;
+								})}
+							</ul>
+						</div>
+					)}
+					<label htmlFor="username">Username:</label>
+					<input type="text" name="username" id="username" />
+					<label htmlFor="password">Password:</label>
+					<input type="password" name="password" id="password" />
+					<label htmlFor="confirmPassword">Confirm Password:</label>
+					<input type="password" name="confirmPassword" id="confirmPassword" />
+					<button type="submit">Submit</button>
+				</form>
+			</div>
 		</>
 	);
 }

@@ -1,17 +1,19 @@
-import { Link, useNavigate } from 'react-router';
+import { Link } from 'react-router';
 import isLoggedIn from '../../helpers/isLoggedIn';
+import style from './Header.module.css';
+import logo from '../../assets/logo.svg';
 
 export default function Header() {
-	const navigate = useNavigate();
 	const loggedIn = isLoggedIn();
 	function logout() {
 		localStorage.removeItem('authToken');
 		localStorage.removeItem('user');
-		navigate('/');
+		window.location.reload();
 	}
 	return (
-		<header>
-			<nav>
+		<header className={style.headerContent}>
+			<img src={logo} alt="logo" />
+			<nav className={style.headerNav}>
 				<Link to="../">Home</Link>
 				{!loggedIn && <Link to="../login">Login</Link>}
 				{loggedIn && (

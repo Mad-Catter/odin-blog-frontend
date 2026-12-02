@@ -1,0 +1,42 @@
+<!-- Icon created by chatGPT -->
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 64 64"
+     width="64"
+     height="64">
+  <!-- Person's head -->
+  <circle cx="32" cy="12" r="7" fill="currentColor"/>
+
+  <!-- Shoulders -->
+  <path d="M17 30 Q18 20 32 20 Q46 20 47 30"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="4"
+        stroke-linecap="round"/>
+
+  <!-- Newspaper -->
+  <path d="M5 27 L32 34 L59 27
+           L57 57 L32 63 L7 57 Z"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linejoin="round"/>
+
+  <!-- Newspaper center fold -->
+  <path d="M32 34 V62"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"/>
+
+  <!-- Left page text -->
+  <path d="M11 34 L27 38 M11 40 L27 44 M11 46 L27 50"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"/>
+
+  <!-- Right page text -->
+  <path d="M37 38 L53 34 M37 44 L53 40 M37 50 L53 46"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"/>
+</svg>
