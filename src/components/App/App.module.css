@@ -5,7 +5,6 @@
 }
 
 .postLink {
-	/* background-color: hsl(204, 26%, 96%); */
 	background-color: var(--header-background-blue);
 	border: 5px solid var(--header-border-blue);
 	border-radius: 50px;
